@@ -479,15 +479,16 @@ export const kartaCards: KartaCard[] = [
             images: [img("uzel-4-2-l42-pol.webp", "Примыкание панели к полу на L-профиле скрытого крепления, лист 4.2 узел 3")],
           },
           {
+            // 16.11 (Михаил): сцена примыкания к полу l-profiles-v1-pol (принята 14.11), а не общая сцена L
             id: "l",
-            scene: asset("/images/product-modal/profiles/scenes/xl.html"),
+            scene: asset("/tech/montazh/scenes/l-pol.html"),
             sq: "open",
             profile: "l",
             title: "L‑профиль WINAL™",
             name: "Открытый L",
             text: "Нижняя кромка панели заходит в полку L-профиля открытого крепления, у пола профиль виден узкой полосой.",
             profiles: ["L-профиль"],
-            images: [img("uzel-l-profil.webp", "L-профиль на кромке панели")],
+            images: [img("uzel-e-l-pol.webp", "Открытый L-профиль у пола")],
           },
         ],
       },
