@@ -20,11 +20,6 @@ export const wallProModalAssets = {
     `${BASE}/office-v21-partition.webp`,
     `${BASE}/office-v22-cutaway-overview.webp`,
     `${BASE}/office-v22-cutaway-detail.webp`,
-    `${BASE}/render-office-overview.webp`,
-    `${BASE}/render-office-detail.webp`,
-    `${BASE}/gallery-01.webp`,
-    `${BASE}/gallery-02.webp`,
-    `${BASE}/gallery-03.webp`,
   ] as const,
   closeIcon: asset("/images/product-modal/rythmwall/icon-close.webp"),
   arrows: {
