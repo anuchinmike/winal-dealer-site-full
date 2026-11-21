@@ -15,7 +15,17 @@ const BASE = asset("/images/product-modal/wallpro");
 export const WALLPRO_PRODUCT_MODAL_ID = "wallpro-product-modal";
 
 export const wallProModalAssets = {
-  gallery: [`${BASE}/render-office-overview.webp`, `${BASE}/render-office-detail.webp`, `${BASE}/gallery-01.webp`, `${BASE}/gallery-02.webp`, `${BASE}/gallery-03.webp`] as const,
+  gallery: [
+    `${BASE}/office-v21-overview.webp`,
+    `${BASE}/office-v21-partition.webp`,
+    `${BASE}/office-v22-cutaway-overview.webp`,
+    `${BASE}/office-v22-cutaway-detail.webp`,
+    `${BASE}/render-office-overview.webp`,
+    `${BASE}/render-office-detail.webp`,
+    `${BASE}/gallery-01.webp`,
+    `${BASE}/gallery-02.webp`,
+    `${BASE}/gallery-03.webp`,
+  ] as const,
   closeIcon: asset("/images/product-modal/rythmwall/icon-close.webp"),
   arrows: {
     white: asset("/images/product-modal/rythmwall/arrow-white.svg"),
