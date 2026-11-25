@@ -92,7 +92,7 @@ function Hero({ product, images }: { product: ProductPageData; images: readonly 
             <span className="dealer-type-mini-semibold">{product.primaryCta}</span>
           </a>
           {product.secondaryCta ? (
-            <a href={product.id === "wallpro" ? "#wallpro-finish" : "#project-form"} className={BTN_SECONDARY}>
+            <a href={product.id === "wallpro" ? "#wallpro-sample" : "#project-form"} className={BTN_SECONDARY}>
               <span className="dealer-type-mini-semibold">{product.secondaryCta}</span>
             </a>
           ) : null}
