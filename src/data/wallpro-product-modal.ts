@@ -12,6 +12,34 @@ export type WallProSpecItem = {
 
 const BASE = asset("/images/product-modal/wallpro");
 
+const baseFinishes = ["Акрил", "Полимер", "Артпринт НГ", "ПВХ"] as const;
+const extendedFinishes = [...baseFinishes, "HPL", "Натуральный шпон"] as const;
+
+export const wallProExecutions = [
+  {
+    code: "S50", fire: "EI60", layers: "ГКЛ + ГКЛ", thickness: "112–114 мм",
+    description: "Два слоя гипсокартона для перегородок с проектным требованием EI60.",
+    finishes: baseFinishes, image: `${BASE}/section-s50.webp`,
+  },
+  {
+    code: "M50", fire: "EI90", layers: "ГКЛ + СМЛ", thickness: "111–113 мм",
+    description: "Внутренний слой из гипсокартона и наружный из стекломагниевого листа дают EI90. Наружный лист позволяет выбрать HPL или натуральный шпон.",
+    finishes: extendedFinishes, image: `${BASE}/section-m50.webp`,
+  },
+  {
+    code: "L50", fire: "EI180", layers: "СМЛ + СМЛ", thickness: "110–112 мм",
+    description: "Два слоя стекломагниевого листа для участков, где проектом предусмотрен EI180. Это самый высокий предел огнестойкости в линейке WallPro.",
+    finishes: extendedFinishes, image: `${BASE}/section-l50.webp`,
+  },
+] as const;
+
+export const wallProLayers = [
+  { name: "Наружный лист с декором", x: 31, y: 33 },
+  { name: "Внутренний лист облицовки", x: 42, y: 56 },
+  { name: "Заполнение WINAL™ Isol", x: 58, y: 44 },
+  { name: "Металлический каркас", x: 74, y: 65 },
+] as const;
+
 export const WALLPRO_PRODUCT_MODAL_ID = "wallpro-product-modal";
 
 export const wallProModalAssets = {
@@ -60,17 +88,13 @@ export const wallProProductModal = {
   constructions: {
     title: "Исполнения WallPro",
     caption:
-      "Относ — расстояние между облицовками. Его выбирают от 50 до 200 мм. Цифра 50 в обозначении означает минимальный относ. Толщина ниже указана для относа 50 мм.",
-    rows: [
-      { label: "WallPro S50", chips: ["ГКЛ + ГКЛ", "112–114 мм", "EI60"] },
-      { label: "WallPro M50", chips: ["ГКЛ + СМЛ", "111–113 мм", "EI90"] },
-      { label: "WallPro L50", chips: ["СМЛ + СМЛ", "110–112 мм", "EI180"] },
-    ],
+      "У WallPro три исполнения. Состав облицовки определяет предел огнестойкости и выбор покрытий. Для проекта подберите конструкцию с нужным EI и отделкой из ведомости материалов.",
+    rows: wallProExecutions.map((item) => ({ label: `WallPro ${item.code}`, chips: [item.layers, item.thickness, item.fire] })),
   },
   assembly: {
-    title: "Узлы, монтаж и покрытия",
+    title: "Как устроена перегородка",
     caption:
-      "Для монтажа предусмотрены типовые узлы примыкания к полу, потолку и стенам, а также решения для дверных проёмов.",
+      "Каркас заполняют минеральной ватой WINAL™ Isol и обшивают листами с двух сторон. Декор нанесён на наружный лист на заводе, поэтому отдельный слой чистовой отделки при монтаже не требуется.",
     components: ["Металлический каркас", "WINAL™ Isol", "Облицовка ГКЛ и/или СМЛ"],
     specs: [
       { name: "Монтаж", value: "Сухая сборка" },
