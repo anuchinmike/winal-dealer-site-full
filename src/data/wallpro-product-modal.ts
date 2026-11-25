@@ -16,8 +16,8 @@ export const WALLPRO_PRODUCT_MODAL_ID = "wallpro-product-modal";
 
 export const wallProModalAssets = {
   gallery: [
-    `${BASE}/office-v21-overview.webp`,
     `${BASE}/office-v21-partition.webp`,
+    `${BASE}/office-v21-overview.webp`,
     `${BASE}/office-v22-cutaway-overview.webp`,
     `${BASE}/office-v22-cutaway-detail.webp`,
   ] as const,
@@ -32,50 +32,50 @@ export const wallProProductModal = {
   categoryLabel: "ГОТОВАЯ СИСТЕМА ПЕРЕГОРОДОК",
   title: "WINAL™ WallPro",
   description:
-    "Готовая каркасная система перегородок WINAL™ WallPro толщиной от 100 мм на основе каркаса, наполнителя WINAL™ Isol и панелей ГКЛ/СМЛ в декоре WINAL™. Обеспечивает звукоизоляцию Rw 58–64 дБ и сухой монтаж.",
+    "Система каркасных перегородок для зонирования помещений. В состав входят металлический каркас, звукоизоляционное заполнение WINAL™ Isol и облицовка из ГКЛ и/или СМЛ.",
   primaryCta: "Обсудить проект",
   secondaryCta: "Получить образцы",
   features: [
     {
       icon: asset("/images/product-modal/icons/phosphor-speaker-high.svg"),
-      title: "Звукоизоляция Rw 58–64 дБ",
-      description: "Показатель относится к конструкции перегородки с наполнителем WINAL™ Isol, а не к одному материалу.",
+      title: "Звукоизоляция Rw 58 дБ",
+      description: "При относе 50 мм. При большем относе звукоизоляция растёт и зависит от конфигурации перегородки.",
     },
     {
       icon: asset("/images/product-modal/icons/winal-flame.svg"),
       title: "Огнестойкость до EI180",
-      description: "Три конструкции: ГКЛ–ГКЛ EI60, ГКЛ–СМЛ EI90, СМЛ–СМЛ EI180.",
+      description: "Предел огнестойкости зависит от исполнения. S50 — EI60, M50 — EI90, L50 — EI180.",
     },
     {
       icon: asset("/images/product-modal/icons/phosphor-ruler.svg"),
-      title: "Толщина системы от 100 мм",
-      description: "Система начинается с компактной толщины и подбирается под задачу объекта.",
+      title: "Толщина 110–114 мм",
+      description: "При минимальном относе 50 мм. Конкретная толщина зависит от облицовки.",
     },
     {
       icon: asset("/images/product-modal/icons/phosphor-wrench.svg"),
-      title: "Чистый сухой монтаж",
-      description: "Каркас, наполнитель и панели собираются без мокрых процессов отделки.",
+      title: "Готовый декор на облицовке",
+      description: "Декоративное покрытие уже нанесено на наружный слой облицовки. Дополнительный слой для отделки не требуется.",
     },
   ] satisfies WallProFeature[],
   constructions: {
-    title: "Три конструкции",
+    title: "Исполнения WallPro",
     caption:
-      "Варианты огнестойкости: конструкции ГКЛ–ГКЛ (EI60), ГКЛ–СМЛ (EI90) и СМЛ–СМЛ (EI180) под требования пожарной безопасности проекта.",
+      "Относ — расстояние между облицовками. Его выбирают от 50 до 200 мм. Цифра 50 в обозначении означает минимальный относ. Толщина ниже указана для относа 50 мм.",
     rows: [
-      { label: "ГКЛ–ГКЛ", chips: ["EI60"] },
-      { label: "ГКЛ–СМЛ", chips: ["EI90"] },
-      { label: "СМЛ–СМЛ", chips: ["EI180"] },
-      { label: "Звукоизоляция системы", chips: ["Rw 58–64 дБ"] },
+      { label: "WallPro S50", chips: ["ГКЛ + ГКЛ", "112–114 мм", "EI60"] },
+      { label: "WallPro M50", chips: ["ГКЛ + СМЛ", "111–113 мм", "EI90"] },
+      { label: "WallPro L50", chips: ["СМЛ + СМЛ", "110–112 мм", "EI180"] },
     ],
   },
   assembly: {
-    title: "Узлы и применение",
+    title: "Узлы, монтаж и покрытия",
     caption:
-      "Типовые узлы примыкания и сухой метод сборки ускоряют монтаж каркаса, наполнителя WINAL™ Isol и декоративных панелей WINAL™.",
-    components: ["Каркас", "WINAL™ Isol", "ГКЛ или СМЛ", "Декоративные панели WINAL™"],
+      "Для монтажа предусмотрены типовые узлы примыкания к полу, потолку и стенам, а также решения для дверных проёмов.",
+    components: ["Металлический каркас", "WINAL™ Isol", "Облицовка ГКЛ и/или СМЛ"],
     specs: [
-      { name: "Толщина", value: "от 100 мм" },
-      { name: "Монтаж", value: "сухая сборка" },
+      { name: "Монтаж", value: "Сухая сборка" },
+      { name: "Покрытия для всех исполнений", value: "Акрил, полимер, Артпринт НГ, ПВХ" },
+      { name: "Дополнительно для M50 и L50", value: "HPL, шпон" },
     ] satisfies WallProSpecItem[],
   },
 } as const;
