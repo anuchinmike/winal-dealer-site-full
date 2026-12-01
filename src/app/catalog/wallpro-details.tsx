@@ -82,6 +82,19 @@ export function WallProDetails() {
           <p className="dealer-type-base-medium max-w-[860px] text-dealer-text-secondary">{wallProProductModal.assembly.caption}</p>
         </div>
         <Cutaway />
+        <dl className="grid gap-x-8 gap-y-3 border-t border-dealer-brand-decoration pt-4 md:grid-cols-2">
+          {wallProProductModal.assembly.specs.map((row) => (
+            <div key={row.name}><dt className="text-sm text-dealer-text-secondary">{row.name}</dt><dd className="dealer-type-mini-semibold">{row.value}</dd></div>
+          ))}
+        </dl>
+        <div className="grid gap-3">
+          <h3 className="dealer-type-mini-semibold text-dealer-text-primary">Применение</h3>
+          <ul className="flex flex-wrap gap-2">
+            {wallProProductModal.assembly.applications.map((item) => (
+              <li key={item} className="dealer-type-mini-regular rounded border border-dealer-brand-decoration px-3 py-1 text-dealer-text-primary">{item}</li>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );
