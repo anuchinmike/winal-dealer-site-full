@@ -2269,7 +2269,7 @@ export const profiles: readonly ProfileData[] = [
     "thumb": asset("/images/product-modal/profiles/img/th-sml.webp"),
     "kicker": "Сборный угол · скрытое крепление",
     "title": "Сборный угол из СМЛ WINAL™",
-    "lead": "Наружный угол из панелей WINAL™ СМЛ, склеенный на производстве специализированным клеем: на объект он приезжает готовым. Стыки угла с соседними панелями держат H-профили скрытого крепления, поэтому крепёж не виден. Есть прямое и радиусное исполнение.",
+    "lead": "Наружный угол из панелей WINAL™ СМЛ, склеенный на производстве специализированным клеем: на объект он приезжает готовым. Стыки угла с соседними панелями держат H-профили скрытого крепления, поэтому крепёж не виден.",
     "feats": [
       {
         "icon": asset("/images/product-modal/icons/phosphor-cube.svg"),
@@ -2282,9 +2282,9 @@ export const profiles: readonly ProfileData[] = [
         "text": "Стыки держат H-профили скрытого крепления под панелями."
       },
       {
-        "icon": asset("/images/product-modal/icons/figma-radius.svg"),
-        "title": "Прямой или радиусный",
-        "text": "Два исполнения угла из СМЛ."
+        "icon": asset("/images/product-modal/icons/phosphor-square.svg"),
+        "title": "Прямое ребро",
+        "text": "Чёткое прямое ребро без накладок."
       },
       {
         "icon": asset("/images/product-modal/icons/phosphor-squares-four.svg"),
@@ -2299,20 +2299,10 @@ export const profiles: readonly ProfileData[] = [
         "src": asset("/images/product-modal/profiles/scenes/gsml.html")
       },
       {
-        "name": "Радиусный угол",
-        "kind": "scene",
-        "src": asset("/images/product-modal/profiles/scenes/gsmlr.html")
-      },
-      {
         "name": "Вид: прямой",
         "kind": "img",
         "src": asset("/images/product-modal/profiles/img/r-sml.webp")
       },
-      {
-        "name": "Вид: радиусный",
-        "kind": "img",
-        "src": asset("/images/product-modal/profiles/img/r-smlr.webp")
-      }
     ],
     "specs": [
       {
@@ -2337,7 +2327,7 @@ export const profiles: readonly ProfileData[] = [
       },
       {
         "name": "Исполнения",
-        "value": "прямой, радиусный"
+        "value": "прямой"
       }
     ],
     "draw": [],
@@ -2345,8 +2335,7 @@ export const profiles: readonly ProfileData[] = [
     "mountTitle": "Крепление: скрытое",
     "mount": [
       "<b>Угол из СМЛ</b> приходит собранным",
-      "<b>H-профили скрытого крепления</b> крепятся к стене дюбелями / саморезами под панелями и держат стыки угла",
-      "<b>Радиусный угол:</b> стальной уголок крепится к углу стены дюбелями, на нём держатся H-профили"
+      "<b>H-профили скрытого крепления</b> крепятся к стене дюбелями / саморезами под панелями и держат стыки угла"
     ],
     "prepTitle": "Подготовка стены",
     "prep": [
