@@ -16,6 +16,7 @@ import {
   type PageCardData,
 } from "@/app/catalog/catalog-cards";
 import { HeroGlassNavButton } from "@/app/hero-glass-nav-button";
+import { WallProDetails } from "@/app/catalog/wallpro-details";
 import type {
   ProductCoatingsBlock,
   ProductFeature,
@@ -87,11 +88,11 @@ function Hero({ product, images }: { product: ProductPageData; images: readonly 
           </ul>
         ) : null}
         <div className="flex flex-wrap gap-3 md:gap-6">
-          <a href="#project-form" className={BTN_PRIMARY}>
+          <a href={product.id === "wallpro" ? "#wallpro-request" : "#project-form"} className={BTN_PRIMARY}>
             <span className="dealer-type-mini-semibold">{product.primaryCta}</span>
           </a>
           {product.secondaryCta ? (
-            <a href="#project-form" className={BTN_SECONDARY}>
+            <a href={product.id === "wallpro" ? "#wallpro-sample" : "#project-form"} className={BTN_SECONDARY}>
               <span className="dealer-type-mini-semibold">{product.secondaryCta}</span>
             </a>
           ) : null}
@@ -402,7 +403,7 @@ export function ProductPageContent({ product, links }: { product: ProductPageDat
     <div className="flex flex-col gap-10 md:gap-16">
       <div className="flex flex-col gap-4">
         <Hero product={product} images={images} />
-        {product.blocks.map((block, i) =>
+        {product.id === "wallpro" ? <WallProDetails /> : product.blocks.map((block, i) =>
           block.kind === "coatings" ? <CoatingsBlock key={i} block={block} index={i} /> : <InfoBlock key={i} block={block} index={i} />,
         )}
       </div>
@@ -417,7 +418,7 @@ export function ProductPageContent({ product, links }: { product: ProductPageDat
       {links.related?.cards.length ? (
         <section aria-labelledby="related-title" className="flex flex-col gap-5">
           <SectionHeading id="related-title" title={links.related.title} />
-          <CardGrid cards={links.related.cards} columns={4} />
+          <CardGrid cards={links.related.cards} columns={4} compact />
         </section>
       ) : null}
     </div>

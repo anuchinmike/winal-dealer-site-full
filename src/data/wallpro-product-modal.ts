@@ -12,10 +12,43 @@ export type WallProSpecItem = {
 
 const BASE = asset("/images/product-modal/wallpro");
 
+const baseFinishes = ["Акрил", "Полимер", "Артпринт НГ", "ПВХ"] as const;
+const extendedFinishes = [...baseFinishes, "HPL", "Натуральный шпон"] as const;
+
+export const wallProExecutions = [
+  {
+    code: "S50", fire: "EI60", layers: "ГКЛ + ГКЛ", thickness: "112–114 мм",
+    description: "Два слоя гипсокартона для перегородок с проектным требованием EI60.",
+    finishes: baseFinishes, image: `${BASE}/section-s50.webp`,
+  },
+  {
+    code: "M50", fire: "EI90", layers: "ГКЛ + СМЛ", thickness: "111–113 мм",
+    description: "Внутренний слой из гипсокартона и наружный из стекломагниевого листа дают EI90. Наружный лист позволяет выбрать HPL или натуральный шпон.",
+    finishes: extendedFinishes, image: `${BASE}/section-m50.webp`,
+  },
+  {
+    code: "L50", fire: "EI180", layers: "СМЛ + СМЛ", thickness: "110–112 мм",
+    description: "Два слоя стекломагниевого листа для участков, где проектом предусмотрен EI180. Это самый высокий предел огнестойкости в линейке WallPro.",
+    finishes: extendedFinishes, image: `${BASE}/section-l50.webp`,
+  },
+] as const;
+
+export const wallProLayers = [
+  { name: "Наружный лист с декором", x: 31, y: 33 },
+  { name: "Внутренний лист облицовки", x: 42, y: 56 },
+  { name: "Заполнение WINAL™ Isol", x: 58, y: 44 },
+  { name: "Металлический каркас", x: 74, y: 65 },
+] as const;
+
 export const WALLPRO_PRODUCT_MODAL_ID = "wallpro-product-modal";
 
 export const wallProModalAssets = {
-  gallery: [`${BASE}/render-office-overview.webp`, `${BASE}/render-office-detail.webp`, `${BASE}/gallery-01.webp`, `${BASE}/gallery-02.webp`, `${BASE}/gallery-03.webp`] as const,
+  gallery: [
+    `${BASE}/office-v21-partition.webp`,
+    `${BASE}/office-v21-overview.webp`,
+    `${BASE}/office-v22-cutaway-overview.webp`,
+    `${BASE}/office-v22-cutaway-detail.webp`,
+  ] as const,
   closeIcon: asset("/images/product-modal/rythmwall/icon-close.webp"),
   arrows: {
     white: asset("/images/product-modal/rythmwall/arrow-white.svg"),
@@ -27,50 +60,49 @@ export const wallProProductModal = {
   categoryLabel: "ГОТОВАЯ СИСТЕМА ПЕРЕГОРОДОК",
   title: "WINAL™ WallPro",
   description:
-    "Готовая каркасная система перегородок WINAL™ WallPro толщиной от 100 мм на основе каркаса, наполнителя WINAL™ Isol и панелей ГКЛ/СМЛ в декоре WINAL™. Обеспечивает звукоизоляцию Rw 58–64 дБ и сухой монтаж.",
+    "Система каркасных перегородок для зонирования помещений. В состав входят металлический каркас, звукоизоляционное заполнение WINAL™ Isol и облицовка из ГКЛ и/или СМЛ.",
   primaryCta: "Обсудить проект",
   secondaryCta: "Получить образцы",
   features: [
     {
       icon: asset("/images/product-modal/icons/phosphor-speaker-high.svg"),
-      title: "Звукоизоляция Rw 58–64 дБ",
-      description: "Показатель относится к конструкции перегородки с наполнителем WINAL™ Isol, а не к одному материалу.",
+      title: "Звукоизоляция Rw 58 дБ",
+      description: "При относе 50 мм. При большем относе звукоизоляция растёт и зависит от конфигурации перегородки.",
     },
     {
       icon: asset("/images/product-modal/icons/winal-flame.svg"),
       title: "Огнестойкость до EI180",
-      description: "Три конструкции: ГКЛ–ГКЛ EI60, ГКЛ–СМЛ EI90, СМЛ–СМЛ EI180.",
+      description: "Предел огнестойкости зависит от исполнения. S50 — EI60, M50 — EI90, L50 — EI180.",
     },
     {
       icon: asset("/images/product-modal/icons/phosphor-ruler.svg"),
-      title: "Толщина системы от 100 мм",
-      description: "Система начинается с компактной толщины и подбирается под задачу объекта.",
+      title: "Толщина 110–114 мм",
+      description: "При минимальном относе 50 мм. Конкретная толщина зависит от облицовки.",
     },
     {
-      icon: asset("/images/product-modal/icons/phosphor-wrench.svg"),
-      title: "Чистый сухой монтаж",
-      description: "Каркас, наполнитель и панели собираются без мокрых процессов отделки.",
+      icon: asset("/images/product-modal/icons/phosphor-stack.svg"),
+      title: "Без третьего слоя",
+      description: "Второй слой уже с покрытием. Отделку не подшивают поверх сертифицированной двуслойной конструкции.",
     },
   ] satisfies WallProFeature[],
   constructions: {
-    title: "Три конструкции",
+    title: "Исполнения WallPro",
     caption:
-      "Варианты огнестойкости: конструкции ГКЛ–ГКЛ (EI60), ГКЛ–СМЛ (EI90) и СМЛ–СМЛ (EI180) под требования пожарной безопасности проекта.",
-    rows: [
-      { label: "ГКЛ–ГКЛ", chips: ["EI60"] },
-      { label: "ГКЛ–СМЛ", chips: ["EI90"] },
-      { label: "СМЛ–СМЛ", chips: ["EI180"] },
-      { label: "Звукоизоляция системы", chips: ["Rw 58–64 дБ"] },
-    ],
+      "У WallPro три исполнения. Состав облицовки определяет предел огнестойкости и выбор покрытий. Для проекта подберите конструкцию с нужным EI и отделкой из ведомости материалов.",
+    rows: wallProExecutions.map((item) => ({ label: `WallPro ${item.code}`, chips: [item.layers, item.thickness, item.fire] })),
   },
   assembly: {
-    title: "Узлы и применение",
+    title: "Как устроена перегородка",
     caption:
-      "Типовые узлы примыкания и сухой метод сборки ускоряют монтаж каркаса, наполнителя WINAL™ Isol и декоративных панелей WINAL™.",
-    components: ["Каркас", "WINAL™ Isol", "ГКЛ или СМЛ", "Декоративные панели WINAL™"],
+      "Каркас заполняют минеральной ватой WINAL™ Isol и обшивают листами с двух сторон. Декор нанесён на наружный лист на заводе, поэтому отдельный слой чистовой отделки при монтаже не требуется.",
+    components: ["Металлический каркас", "WINAL™ Isol", "Облицовка ГКЛ и/или СМЛ"],
     specs: [
-      { name: "Толщина", value: "от 100 мм" },
-      { name: "Монтаж", value: "сухая сборка" },
+      { name: "Относ", value: "от 50 до 200 мм" },
+      { name: "Высота перегородки", value: "до 10 м" },
+      { name: "Монтаж", value: "Сухая сборка" },
+      { name: "Покрытия для всех исполнений", value: "Акрил, полимер, Артпринт НГ, ПВХ" },
+      { name: "Дополнительно для M50 и L50", value: "HPL, шпон" },
     ] satisfies WallProSpecItem[],
+    applications: ["Офисы", "Медицина", "Образование", "Гостиницы", "Спорт", "Общие зоны"],
   },
 } as const;
