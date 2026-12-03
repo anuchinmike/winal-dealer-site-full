@@ -1964,7 +1964,7 @@ export const profiles: readonly ProfileData[] = [
         {
           "id": "sml",
           "title": "Сборный угол из СМЛ",
-          "text": "Склеен на производстве, стоит на «Невидимках»",
+          "text": "Склеен на производстве, стоит на H-профилях",
           "thumb": asset("/images/product-modal/profiles/img/th-sml.webp")
         }
       ]
@@ -2105,7 +2105,7 @@ export const profiles: readonly ProfileData[] = [
         {
           "id": "sml",
           "title": "Сборный угол из СМЛ",
-          "text": "Склеен на производстве, стоит на «Невидимках»",
+          "text": "Склеен на производстве, стоит на H-профилях",
           "thumb": asset("/images/product-modal/profiles/img/th-sml.webp")
         }
       ]
@@ -2245,7 +2245,7 @@ export const profiles: readonly ProfileData[] = [
         {
           "id": "sml",
           "title": "Сборный угол из СМЛ",
-          "text": "Склеен на производстве, стоит на «Невидимках»",
+          "text": "Склеен на производстве, стоит на H-профилях",
           "thumb": asset("/images/product-modal/profiles/img/th-sml.webp")
         }
       ]
@@ -2265,7 +2265,7 @@ export const profiles: readonly ProfileData[] = [
     "fastening": "Скрытое крепление",
     "tab": "Угол из СМЛ",
     "name": "Сборный угол из СМЛ",
-    "card": "Склеен на производстве, стоит на «Невидимках»",
+    "card": "Склеен на производстве, стоит на H-профилях",
     "thumb": asset("/images/product-modal/profiles/img/th-sml.webp"),
     "kicker": "Сборный угол · скрытое крепление",
     "title": "Сборный угол из СМЛ WINAL™",
