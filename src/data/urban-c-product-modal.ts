@@ -15,7 +15,14 @@ const BASE = asset("/images/product-modal/urban-c");
 export const URBAN_C_PRODUCT_MODAL_ID = "urban-c-product-modal";
 
 export const urbanCModalAssets = {
-  gallery: [`${BASE}/gallery-01.webp`, `${BASE}/gallery-02.webp`, `${BASE}/gallery-03.webp`] as const,
+  gallery: [
+    `${BASE}/gallery-01.webp`,
+    `${BASE}/gallery-02.webp`,
+    `${BASE}/gallery-03.webp`,
+    `${BASE}/gallery-04.webp`,
+    `${BASE}/gallery-05.webp`,
+    `${BASE}/gallery-06.webp`,
+  ] as const,
   closeIcon: asset("/images/product-modal/rythmwall/icon-close.webp"),
   arrows: {
     white: asset("/images/product-modal/rythmwall/arrow-white.svg"),
